@@ -1,0 +1,8 @@
+{
+  "name": "dobyvatel-multiplayer-lobby",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dobyvatel – PeerJS multiplayer s veřejným seznamem místností",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
