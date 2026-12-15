@@ -227,6 +227,8 @@ const NEU=[88,98,114];
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
 const off=document.createElement('canvas');off.width=W;off.height=H;const octx=off.getContext('2d');
+// Jemně vyhlazená prezentační vrstva mapy; herní mřížka a vlastnictví polí zůstávají beze změny.
+const smoothOff=document.createElement('canvas');smoothOff.width=W;smoothOff.height=H;const smoothCtx=smoothOff.getContext('2d');
 let borderPath=new Path2D(),coastPath=new Path2D();
 // Jemná vrstva, která ukazuje přesný dosah obranných postů (bunkrů).
 const coverOff=document.createElement('canvas');coverOff.width=W;coverOff.height=H;const coverCtx=coverOff.getContext('2d');
@@ -510,7 +512,11 @@ function refresh(o){for(let i=0;i<W*H;i++)if(own[i]===o)px(i);dirty=true}
 function rebuild(){
   if(full){for(let i=0;i<W*H;i++)px(i);full=false}
   else{const R=1;stamp++;for(const i of chg){const x=i%W,y=i/W|0;for(let dy=-R;dy<=R;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-R;dx<=R;dx++){const xx=x+dx;if(xx>=0&&xx<W){const j=yy*W+xx;if(mark[j]!==stamp){mark[j]=stamp;px(j)}}}}}}
-  chg=[];octx.putImageData(img,0,0);rebuildBorders();rebuildCoverage();dirty=false;
+  chg=[];octx.putImageData(img,0,0);
+  // Subpixelové změkčení barevné textury odstraní tvrdý dojem jednotlivých rasterových buněk.
+  // Hranice států a pobřeží se následně kreslí znovu jako ostré vektorové linie.
+  smoothCtx.clearRect(0,0,W,H);smoothCtx.save();smoothCtx.filter='blur(0.10px)';smoothCtx.drawImage(off,0,0);smoothCtx.restore();
+  rebuildBorders();rebuildCoverage();dirty=false;
 }
 // Ztmaví jen vlastní políčka, která skutečně spadají do dosahu obranného postu.
 // Nízká průhlednost zachová vzhled mapy a zároveň jasně ukáže chráněnou oblast.
@@ -1023,7 +1029,7 @@ function draw(){
   const g=ctx.createRadialGradient(innerWidth/2,innerHeight/2,50,innerWidth/2,innerHeight/2,Math.max(innerWidth,innerHeight)*.7);
   g.addColorStop(0,'#10213a');g.addColorStop(1,'#070d19');ctx.fillStyle=g;ctx.fillRect(0,0,innerWidth,innerHeight);
   ctx.translate(cam.x,cam.y);ctx.scale(cam.z,cam.z);
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(off,0,0);ctx.drawImage(coverOff,0,0);ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(7,18,31,.88)';ctx.lineWidth=1.05/cam.z;ctx.stroke(borderPath);ctx.strokeStyle='rgba(123,205,225,.92)';ctx.lineWidth=1.65/cam.z;ctx.stroke(coastPath);ctx.strokeStyle='rgba(224,246,255,.38)';ctx.lineWidth=.55/cam.z;ctx.stroke(coastPath);ctx.restore();drawEuropeDetails();
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(smoothOff,0,0);ctx.drawImage(coverOff,0,0);ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(7,18,31,.88)';ctx.lineWidth=1.05/cam.z;ctx.stroke(borderPath);ctx.strokeStyle='rgba(123,205,225,.92)';ctx.lineWidth=1.65/cam.z;ctx.stroke(coastPath);ctx.strokeStyle='rgba(224,246,255,.38)';ctx.lineWidth=.55/cam.z;ctx.stroke(coastPath);ctx.restore();drawEuropeDetails();
   // Frontová linie se vykresluje pouze z pohledu místního hráče (v co-opu každý vidí svou).
   for(const a of attacks){
     if(a.o!==ME&&a.tg!==ME)continue;
@@ -1046,7 +1052,7 @@ function draw(){
     ctx.beginPath();ctx.arc(x,y,.55+u*3.2,0,Math.PI*2);ctx.strokeStyle=`rgba(255,245,210,${.58*(1-u)})`;ctx.lineWidth=.48;ctx.stroke();
     ctx.beginPath();ctx.arc(x,y,.35+u*1.35,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${.18*(1-u)})`;ctx.fill()}
   function buildingIcon(x,y,type,owner,scale=1){
-    const c=F[owner]?.c||[160,180,205],r=Math.max(.24,Math.min(5.2,12/cam.z))*scale;
+    const c=F[owner]?.c||[160,180,205],iconPx=Math.max(11,Math.min(38,12*Math.sqrt(cam.z/Math.max(z0,.001)))),r=(iconPx/cam.z)*scale;
     ctx.save();ctx.translate(x,y);ctx.scale(r/5,r/5);
     ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=1.5;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);
     const grad=ctx.createRadialGradient(-1.6,-2,0,0,0,6);grad.addColorStop(0,'#263b53');grad.addColorStop(1,'#081321');ctx.fillStyle=grad;ctx.fill();
@@ -1076,7 +1082,7 @@ function draw(){
     ctx.restore();
   }
   function shipIcon(x,y,owner,scale=1){
-    const c=F[owner]?.c||[160,180,205],r=Math.max(.2,Math.min(3.1,7.5/cam.z))*scale;
+    const c=F[owner]?.c||[160,180,205],iconPx=Math.max(8,Math.min(28,8*Math.sqrt(cam.z/Math.max(z0,.001)))),r=(iconPx/cam.z)*scale;
     ctx.save();ctx.translate(x,y);ctx.scale(r/3.2,r/3.2);ctx.lineJoin='round';ctx.lineCap='round';
     ctx.fillStyle='rgba(5,15,27,.88)';ctx.beginPath();ctx.moveTo(-3,-.8);ctx.lineTo(3.4,-.8);ctx.lineTo(2.1,1.6);ctx.lineTo(-2.1,1.6);ctx.closePath();ctx.fill();
     ctx.strokeStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.lineWidth=.7;ctx.stroke();ctx.fillStyle='#e7f1ff';ctx.fillRect(-.7,-2.5,1.4,1.8);ctx.strokeStyle='#e7f1ff';ctx.beginPath();ctx.moveTo(0,-2.5);ctx.lineTo(0,-3.2);ctx.stroke();
