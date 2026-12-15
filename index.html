@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<title>Dobyvatel</title>
+<title>Dobyvatel — Mega Update</title>
 <meta name="claude:search" content="Strategická hra v prohlížeči ve stylu OpenFront.io. Populace rozdělená na vojáky a dělníky, města zvyšují kapacitu, obranné posty, terén, spojenectví a zrádci, kruhové menu a žebříček. Přístavy, obchodní a válečné lodě, atomové a vodíkové bomby. Hráč proti počítačem řízeným národům a botům.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -66,12 +66,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 .bar{height:5px;background:rgba(148,163,184,.2);border-radius:3px;overflow:hidden;margin:4px 0 2px}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}#pBarI{background:#22c55e!important}
 @media(max-width:720px){#cp small{display:none}#bd{font-size:11px;min-width:150px}#ov{display:none!important}}
 #hb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:4}
-#hb button{position:relative;width:52px;height:52px;padding:0;font-size:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--tx);backdrop-filter:blur(8px);transition:opacity .2s}
-#hb button.on{border-color:#fff;background:var(--ac)}
+#hb button{position:relative;width:68px;height:66px;padding:7px 3px 15px;font-size:22px;background:linear-gradient(160deg,rgba(24,42,66,.96),rgba(7,15,28,.96));border:1px solid var(--line);border-radius:12px;color:var(--tx);backdrop-filter:blur(8px);transition:opacity .2s;box-shadow:0 5px 16px rgba(0,0,0,.28)}
+#hb button.on{border-color:#dbeafe;background:linear-gradient(160deg,#2563eb,#123b78);box-shadow:0 0 0 2px rgba(96,165,250,.2),0 6px 18px rgba(0,0,0,.35)}
 #hb button i{position:absolute;left:5px;top:2px;font-style:normal;font-size:10px;font-weight:700;color:var(--mut)}
-#hb button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
-#hb button small{position:absolute;bottom:2px;left:0;right:0;font-size:9px;color:var(--mut);font-weight:600}
-@media(max-width:720px){#hb{bottom:calc(200px + env(safe-area-inset-bottom,0px))}#hb button{width:42px;height:42px;font-size:18px}#hb button small{display:none}}
+#hb button svg{width:27px;height:27px;fill:none;stroke:var(--hb-accent,#dbeafe);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+#hb button small{position:absolute;bottom:2px;left:0;right:0;font-size:9px;color:#c5d3e6;font-weight:650;white-space:nowrap}#hb button .hbname{display:block;font-size:10px;line-height:1.1;font-weight:750;color:#f1f5f9;white-space:nowrap;margin-top:1px}#hb button i{left:5px;top:3px;font-size:9px;color:#a9bdd7}
+@media(max-width:720px){#hb{bottom:calc(200px + env(safe-area-inset-bottom,0px));gap:4px}#hb button{width:43px;height:52px;padding:5px 1px 13px;font-size:18px}#hb button svg{width:22px;height:22px}#hb button .hbname{font-size:8px}#hb button small{display:none}}
 .p{box-shadow:0 10px 28px rgba(0,0,0,.35)}
 #cp{width:min(280px,calc(100% - 24px));gap:8px;padding:14px 16px}
 #cp label{font-size:12px}#cp .r span{color:var(--mut);font-size:13px}#cp .r b{font-size:15px}
@@ -161,9 +161,9 @@ const WR=[[1,0],[0.8253356149096783,0.5646424733950354],[0.8253356149096783,-0.5
 let ME=0,ACT=0,net=0,dc=null,pc=null,sched={},cks={},warned=0,allowed=0,ex=false,FR=.2,mapBuf=null,sr=1,difficulty=1;const DLY=6;
 const AI_LEVELS=[
   // Obtížnost mění kvalitu plánování a hospodaření, ne nadpřirozenou rychlost reakcí.
-  {name:'Easy',reserve:.64,threatReserve:.24,neutralChance:.52,enemyChance:.28,enemyRatio:2.05,enemyNeed:1.55,neutralSend:.18,enemySend:.20,maxAttacks:1,buildCity:.58,buildPost:.30,allyChance:.10,thinkMin:58,thinkVar:34,playerAggro:.28},
-  {name:'Medium',reserve:.56,threatReserve:.27,neutralChance:.68,enemyChance:.44,enemyRatio:1.72,enemyNeed:1.34,neutralSend:.24,enemySend:.26,maxAttacks:1,buildCity:.72,buildPost:.42,allyChance:.075,thinkMin:43,thinkVar:27,playerAggro:.40},
-  {name:'Hard',reserve:.49,threatReserve:.30,neutralChance:.80,enemyChance:.60,enemyRatio:1.48,enemyNeed:1.18,neutralSend:.30,enemySend:.32,maxAttacks:2,buildCity:.84,buildPost:.55,allyChance:.05,thinkMin:34,thinkVar:22,playerAggro:.52}
+  {name:'Easy',reserve:.66,threatReserve:.22,neutralChance:.48,enemyChance:.30,enemyRatio:2.00,enemyNeed:1.48,neutralSend:.17,enemySend:.22,maxAttacks:1,buildCity:.60,buildPost:.34,allyChance:.10,thinkMin:54,thinkVar:28,playerAggro:.34,playerCap:1,navy:.55},
+  {name:'Medium',reserve:.53,threatReserve:.23,neutralChance:.66,enemyChance:.62,enemyRatio:1.42,enemyNeed:1.12,neutralSend:.23,enemySend:.34,maxAttacks:2,buildCity:.72,buildPost:.46,allyChance:.065,thinkMin:38,thinkVar:22,playerAggro:.78,playerCap:2,navy:1.0},
+  {name:'Hard',reserve:.46,threatReserve:.22,neutralChance:.76,enemyChance:.78,enemyRatio:1.22,enemyNeed:1.02,neutralSend:.28,enemySend:.40,maxAttacks:2,buildCity:.84,buildPost:.58,allyChance:.045,thinkMin:31,thinkVar:18,playerAggro:1.0,playerCap:3,navy:1.35}
 ];
 const aiCfg=()=>AI_LEVELS[Math.max(0,Math.min(2,difficulty|0))];
 const rr=()=>{sr=(sr+0x6D2B79F5)>>>0;let t=sr;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
@@ -241,11 +241,15 @@ const smoothOff=document.createElement('canvas');smoothOff.width=W;smoothOff.hei
 let borderPath=new Path2D(),coastPath=new Path2D(),territoryPaths=[],lastVectorBuild=-99999;
 // Hranice vykreslíme do rastru jen při jejich přepočtu; samotné snímky už nemusí znovu strokeovat obří Path2D.
 const borderOff=document.createElement('canvas');borderOff.width=W;borderOff.height=H;const borderCtx=borderOff.getContext('2d');
+// Cache pro nově dobytá políčka: aktualizuje se jen při změně, nikoli opakovaně v každém snímku.
+const territoryOff=document.createElement('canvas');territoryOff.width=W;territoryOff.height=H;const territoryCtx=territoryOff.getContext('2d');
+let vectorPendingChanges=0;
 // Průběžná vrstva nově obsazených polí: vykreslí se hned, bez čekání na přepočet celé vektorové mapy.
 let liveChanges=[],borderChanges=[];
 // Jemná vrstva, která ukazuje přesný dosah obranných postů (bunkrů).
 const coverOff=document.createElement('canvas');coverOff.width=W;coverOff.height=H;const coverCtx=coverOff.getContext('2d');
 const img=octx.createImageData(W,H);
+let aiMetrics={botVsBot:0,botVsHuman:0,neutral:0,navalLaunches:0,portsBuilt:0,shipsBuilt:0,nukesLaunched:0,alliancesFormed:0};let aiAutoTest=null;
 let rAt,ports=[],trd=[],wsh=[],silos=[],sams=[],nukes=[],fx=[],sAt,cdm={},shoreL=null,boats=[],pAt,posts=[],reqs=[],showAll=false,lp,own,P,attacks,bots,landN,dirty,over,cam={x:0,y:0,z:1},z0=1,rs,dpr=1,acc=0,last=0,toastT=0,tk=0,spd=1,fl=[],spawn=true,startCountdownUntil=0,startTimer=0,startAt=[-1,-1],city,elev,cl=[],al=new Map(),askAt={},mode="atk",AC=null,mute=false,lastSnd=0,hovx=-1,hovy=-1,chg=[],full=true,prop={},propBy={},diplo={};
 const rnd=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296};
 const TM=[1,1.25,1.5],TS=[0,.5,1.2],PR=10,terr=i=>elev[i]>150?2:elev[i]>70?1:0;
@@ -271,10 +275,45 @@ function buildingAt(i){return !!(city[i]||pAt[i]||sAt[i]||rAt[i])}
 function buildSpotClear(i){const x=i%W,y=i/W|0;for(let dy=-BUILD_GAP;dy<=BUILD_GAP;dy++)for(let dx=-BUILD_GAP;dx<=BUILD_GAP;dx++){if(dx*dx+dy*dy>BUILD_GAP2)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx;if(j!==i&&buildingAt(j))return false}return !buildingAt(i)}
 function nearestPortSpot(i,o,r=12){const x=i%W,y=i/W|0;let best=-1,bd=r*r;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(dx*dx+dy*dy>r*r)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx;if(own[j]!==o||!shore(j)||!buildSpotClear(j))continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=j}}return best}
 const N4=i=>{const x=i%W,r=[];if(x>0)r.push(i-1);if(x<W-1)r.push(i+1);if(i>=W)r.push(i-W);if(i<W*(H-1))r.push(i+W);return r};
+// Index vlastněných polí: AI, útoky a kontroly obklíčení procházejí jen území daného státu.
+let ownerCells=[],ownerPos=null,boundaryCells=[],boundaryPos=null,lastEncircleCheck=[],boundaryVersion=[],lastCoverageBuild=-99999;
+const ownerSlot=o=>o===-1?P.length:o;
+const ownerList=o=>ownerCells[ownerSlot(o)]||[];
+function initOwnerCells(){
+  // Slot P.length stores neutral land (-1); sea (-2) is intentionally excluded.
+  ownerCells=Array.from({length:P.length+1},()=>[]);boundaryCells=Array.from({length:P.length},()=>[]);
+  ownerPos=new Int32Array(W*H);ownerPos.fill(-1);boundaryPos=new Int32Array(W*H);boundaryPos.fill(-1);
+  lastEncircleCheck=new Int32Array(P.length);lastEncircleCheck.fill(-1);boundaryVersion=new Uint32Array(P.length);
+  for(let i=0;i<W*H;i++){const o=own[i];if(o>=-1){const a=ownerList(o);ownerPos[i]=a.length;a.push(i)}}
+  for(let i=0;i<W*H;i++){const o=own[i];if(o<0)continue;let edge=false;for(const q of N4(i))if(own[q]!==o){edge=true;break}if(edge){boundaryPos[i]=boundaryCells[o].length;boundaryCells[o].push(i)}}
+}
+function updateBoundaryAt(i){
+  const around=[i,...N4(i)];
+  for(const j of around){const o=own[j];if(o<0)continue;let edge=false;for(const q of N4(j))if(own[q]!==o){edge=true;break}
+    const pos=boundaryPos[j],a=boundaryCells[o];
+    if(edge&&pos<0){boundaryPos[j]=a.length;a.push(j)}
+    else if(!edge&&pos>=0){const last=a.pop();if(pos<a.length){a[pos]=last;boundaryPos[last]=pos}boundaryPos[j]=-1}
+  }
+}
+function setOwner(i,o){const old=own[i],x=i%W,y=i/W|0;if(old===o)return;
+  if(old>=0&&boundaryPos[i]>=0){const ba=boundaryCells[old],bp=boundaryPos[i],bl=ba.pop();if(bp<ba.length){ba[bp]=bl;boundaryPos[bl]=bp}boundaryPos[i]=-1}
+  if(old>=-1){const a=ownerList(old),pos=ownerPos[i],last=a.pop();if(pos<a.length){a[pos]=last;ownerPos[last]=pos}ownerPos[i]=-1}
+  if(o>=-1){const a=ownerList(o);ownerPos[i]=a.length;a.push(i)}
+  /* Bunkr se při dobytí území zničí, nepřechází na útočníka. */
+  if(old>=0&&pAt[i]){P[old].posts=Math.max(0,P[old].posts-1);pAt[i]=0;posts=posts.filter(k=>k!==i)}
+  if(old>=0){const q=P[old];q.sx-=x;q.sy-=y;q.tiles--;if(city[i])q.cities--;if(rAt[i])q.ports=Math.max(0,(q.ports||0)-1)}
+  if(o>=0){const q=P[o];q.sx+=x;q.sy+=y;q.tiles++;if(city[i])q.cities++;if(rAt[i])q.ports=(q.ports||0)+1}
+  /* Ostatní budovy se při dobytí území převezmou. */
+  own[i]=o;updateBoundaryAt(i);
+  // Změna sousedství může právě teď uzavřít obklíčení, i když se počet
+  // hraničních polí nezměnil. Verze proto roste u všech dotčených států.
+  if(old>=0)boundaryVersion[old]++;if(o>=0)boundaryVersion[o]++;
+  for(const q of N4(i)){const v=own[q];if(v>=0)boundaryVersion[v]++}
+  chg.push(i);liveChanges.push(i);borderChanges.push(i);vectorPendingChanges++;dirty=true}
 
-function setOwner(i,o){const old=own[i],x=i%W,y=i/W|0;if(old===o)return;/* Bunkr se při dobytí území zničí, nepřechází na útočníka. */if(old>=0&&pAt[i]){P[old].posts=Math.max(0,P[old].posts-1);pAt[i]=0;posts=posts.filter(k=>k!==i)}if(old>=0){const q=P[old];q.sx-=x;q.sy-=y;q.tiles--;if(city[i])q.cities--;if(rAt[i])q.ports=Math.max(0,(q.ports||0)-1)}if(o>=0){const q=P[o];q.sx+=x;q.sy+=y;q.tiles++;if(city[i])q.cities++;if(rAt[i])q.ports=(q.ports||0)+1}/* Ostatní budovy se při dobytí převezmou. */own[i]=o;chg.push(i);liveChanges.push(i);borderChanges.push(i);dirty=true}
 
 function gen(){
+  clearLiveFill();territoryCtx.clearRect(0,0,W,H);borderCtx.clearRect(0,0,W,H);
   clearTimeout(startTimer);startTimer=0;startCountdownUntil=0;$('startCountdown').style.display='none';
   const nn=+$('nf').value;NAMES=pickNames(nn).concat(EU?REGIONAL_STATES:[]);TR0=NAMES.length+2;F=withNames(ALL.slice(0,NAMES.length+2+TRN),NAMES);city=new Uint8Array(W*H);pAt=new Uint8Array(W*H);sAt=new Uint8Array(W*H);rAt=new Uint8Array(W*H);ports=[];trd=[];wsh=[];silos=[];sams=[];nukes=[];fx=[];cdm={};posts=[];reqs=[];cl=[];al=new Map();askAt={};prop={};propBy={};diplo={};
   rs=(Date.now()>>>0)||7;tk=0;sched={};cks={};warned=0;allowed=0;
@@ -302,6 +341,7 @@ function gen(){
   elev=new Uint8Array(W*H);
   for(let i=0;i<W*H;i++){const vq=vv[i];elev[i]=own[i]===-1?Math.min(255,Math.max(0,EU?(vq-.28)*430:(vq-.3)*260)):(vq>.3?12:Math.min(255,Math.max(0,(.3-vq)*500)))}
   P=F.map((f,i)=>({tiles:0,troops:0,workers:0,tr:1,traitor:0,posts:0,bot:i>=TR0,cx:0,cy:0,cities:0,ports:0,sx:0,sy:0,gold:100,buy:{}}));
+  initOwnerCells();
   const starts=[];
   if(EU){
     const used=new Set();
@@ -333,12 +373,14 @@ function gen(){
   $('end').style.display='none';fit();
 }
 function loadMap(nf,ow,el,names,tr0){
+  clearLiveFill();territoryCtx.clearRect(0,0,W,H);borderCtx.clearRect(0,0,W,H);
   clearTimeout(startTimer);startTimer=0;startCountdownUntil=0;$('startCountdown').style.display='none';
   TR0=tr0||nf+2;F=withNames(ALL.slice(0,nf),names);city=new Uint8Array(W*H);pAt=new Uint8Array(W*H);sAt=new Uint8Array(W*H);rAt=new Uint8Array(W*H);
   silos=[];sams=[];nukes=[];fx=[];cdm={};posts=[];reqs=[];cl=[];al=new Map();askAt={};prop={};propBy={};diplo={};ports=[];trd=[];wsh=[];
   own=ow;elev=el;landN=0;ensureEuropeMask();if(EU)for(let i=0;i<W*H;i++)if(!EUMASK[i])own[i]=-2;
   P=F.map((f,i)=>({tiles:0,troops:0,workers:0,tr:1,traitor:0,posts:0,bot:i>=TR0,cx:0,cy:0,cities:0,ports:0,sx:0,sy:0,gold:100,buy:{}}));
   for(let i=0;i<W*H;i++){const o=own[i];if(o>=-1)landN++;if(o>=0){P[o].tiles++;P[o].sx+=i%W;P[o].sy+=i/W|0}}
+  initOwnerCells();
   for(let o=2;o<F.length;o++)P[o].troops=o>=TR0?1200:3000;
   buildSea();attacks=[];boats=[];shoreL=null;over=false;dirty=true;full=true;chg=[];spawn=true;startAt=[-1,-1];tk=0;sched={};cks={};warned=0;allowed=0;
   bots=F.slice(2).map((f,i)=>({id:i+2,next:(18+(i%13)*7)*TPS/10|0}));
@@ -381,7 +423,7 @@ function sendSnap(){
   const j=JSON.stringify({tk,sr,difficulty,own:b64(new Uint8Array(own.buffer,own.byteOffset,own.length)),P,attacks,boats,nukes,trd,wsh,silos,sams,ports,posts,cl,al:[...al],prop,propBy,diplo,reqs,cdm,askAt,bots,sched});
   const n=Math.ceil(j.length/16000);dsend({m:'snap0',n});for(let i=0;i<n;i++)dsend({m:'snap',i,d:j.slice(i*16000,(i+1)*16000)})}
 function applySnap(o){
-  tk=o.tk;sr=o.sr>>>0;if(o.difficulty!==undefined){difficulty=o.difficulty;$('difficulty').value=String(difficulty)}own=new Int8Array(unb64(o.own).buffer);P=o.P;attacks=o.attacks;boats=o.boats;nukes=o.nukes;trd=o.trd;wsh=o.wsh;
+  tk=o.tk;sr=o.sr>>>0;if(o.difficulty!==undefined){difficulty=o.difficulty;$('difficulty').value=String(difficulty)}own=new Int8Array(unb64(o.own).buffer);P=o.P;initOwnerCells();attacks=o.attacks;boats=o.boats;nukes=o.nukes;trd=o.trd;wsh=o.wsh;
   silos=o.silos;sams=o.sams;ports=o.ports;posts=o.posts;cl=o.cl;al=new Map(o.al);prop=o.prop;propBy=o.propBy;diplo=o.diplo||{};reqs=o.reqs;cdm=o.cdm;askAt=o.askAt;bots=o.bots;
   city.fill(0);pAt.fill(0);sAt.fill(0);rAt.fill(0);cl.forEach(i=>city[i]=1);posts.forEach(i=>pAt[i]=1);silos.forEach(i=>sAt[i]=1);sams.forEach(i=>sAt[i]=2);ports.forEach(i=>rAt[i]=1);
   sched={};for(const k in o.sched)sched[k]=o.sched[k].map(([c,m,w])=>[c,w,w]);
@@ -524,20 +566,21 @@ function px(i){
   if(b===2&&o>=0&&allied(ME,o)){c0=70;c1=235;c2=130}
   d[q]=Math.min(255,c0);d[q+1]=Math.min(255,c1);d[q+2]=Math.min(255,c2);d[q+3]=255;
 }
-function refresh(o){for(let i=0;i<W*H;i++)if(own[i]===o)px(i);dirty=true}
+function refresh(o){for(const i of ownerList(o))px(i);dirty=true}
 function rebuild(){
-  const fullRebuild=full;
-  if(full){for(let i=0;i<W*H;i++)px(i);full=false}
-  else{const R=1;stamp++;for(const i of chg){const x=i%W,y=i/W|0;for(let dy=-R;dy<=R;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-R;dx<=R;dx++){const xx=x+dx;if(xx>=0&&xx<W){const j=yy*W+xx;if(mark[j]!==stamp){mark[j]=stamp;px(j)}}}}}}
-  chg=[];octx.putImageData(img,0,0);
-  // Subpixelové změkčení barevné textury odstraní tvrdý dojem jednotlivých rasterových buněk.
-  // Hranice států a pobřeží se následně kreslí znovu jako ostré vektorové linie.
-  smoothCtx.clearRect(0,0,W,H);smoothCtx.save();smoothCtx.filter='blur(0.10px)';smoothCtx.drawImage(off,0,0);smoothCtx.restore();
-  // Vektorové obrysy obnovujeme dávkově, aby se při rychlém rozšiřování
-  // nemusela celá mapa znovu trasovat příliš často. Změny území se mezitím
-  // zobrazují v aktualizované barevné vrstvě.
-  if(fullRebuild||tk-lastVectorBuild>=Math.max(1,Math.floor(TPS*.30))){rebuildBorders();liveChanges.length=0;lastVectorBuild=tk}
-  rebuildCoverage();dirty=false;
+  const fullRebuild=full;let minX=W,minY=H,maxX=-1,maxY=-1;
+  if(full){for(let i=0;i<W*H;i++)px(i);full=false;minX=0;minY=0;maxX=W-1;maxY=H-1}
+  else{const R=1;stamp++;for(const i of chg){const x=i%W,y=i/W|0;minX=Math.min(minX,x-R);minY=Math.min(minY,y-R);maxX=Math.max(maxX,x+R);maxY=Math.max(maxY,y+R);for(let dy=-R;dy<=R;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-R;dx<=R;dx++){const xx=x+dx;if(xx>=0&&xx<W){const j=yy*W+xx;if(mark[j]!==stamp){mark[j]=stamp;px(j)}}}}}}
+  const hadChanges=maxX>=minX&&maxY>=minY;chg=[];
+  if(fullRebuild)octx.putImageData(img,0,0);else if(hadChanges){const dx0=Math.max(0,minX),dy0=Math.max(0,minY),dx1=Math.min(W,maxX+1),dy1=Math.min(H,maxY+1);octx.putImageData(img,0,0,dx0,dy0,dx1-dx0,dy1-dy0)}
+  // Barevnou prezentační vrstvu aktualizujeme jen v obdélníku změněných polí,
+  // nikoli kopírováním a rozmazáváním celé mapy při každém dobytém políčku.
+  if(fullRebuild){smoothCtx.clearRect(0,0,W,H);smoothCtx.save();smoothCtx.filter='blur(0.10px)';smoothCtx.drawImage(off,0,0);smoothCtx.restore()}
+  else if(hadChanges){const x0=Math.max(0,minX-2),y0=Math.max(0,minY-2),x1=Math.min(W,maxX+3),y1=Math.min(H,maxY+3);smoothCtx.clearRect(x0,y0,x1-x0,y1-y0);smoothCtx.save();smoothCtx.filter='blur(0.10px)';smoothCtx.drawImage(off,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);smoothCtx.restore()}
+  // Kompletní vektorové obrysy obnovujeme po 15 s nebo po 12 000 změnách; lokální čáry se kreslí průběžně.
+  if(fullRebuild||tk-lastVectorBuild>=Math.max(1,Math.floor(TPS*15))||vectorPendingChanges>=12000){rebuildBorders();liveChanges.length=0;lastVectorBuild=tk}
+  if(fullRebuild||tk-lastCoverageBuild>=Math.max(1,TPS*5)){rebuildCoverage();lastCoverageBuild=tk}
+  dirty=false;
 }
 // Ztmaví jen vlastní políčka, která skutečně spadají do dosahu obranného postu.
 // Nízká průhlednost zachová vzhled mapy a zároveň jasně ukáže chráněnou oblast.
@@ -559,6 +602,16 @@ function rebuildCoverage(){
 // Vektorové hranice v duchu OpenFront: čisté, tenké linie místo tmavých
 // pixelových schodů. Přepočítají se pouze při změně mapy, ne každý snímek.
 
+function flushLiveFill(){
+  if(!liveChanges.length)return;
+  for(const i of liveChanges){
+    const x=i%W,y=(i/W)|0,o=own[i];
+    if(o>=0){const f=F[o]?.c||[112,139,105],c=f.map((v,k)=>Math.round(v*.78+[104,126,91][k]*.22));territoryCtx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;territoryCtx.fillRect(x,y,1,1)}
+    else if(o===-1)territoryCtx.drawImage(smoothOff,x,y,1,1,x,y,1,1);
+  }
+  liveChanges.length=0;
+}
+function clearLiveFill(){liveChanges.length=0;vectorPendingChanges=0}
 function rebuildBorders(){
   // Hranice států se skládají do uzavřených obrysů. Tyto cesty pak vykreslujeme
   // jako hladké vektorové plochy, takže se při zoomu nezvětšují jednotlivé buňky.
@@ -632,6 +685,11 @@ function rebuildBorders(){
     const c=f.map((v,i)=>Math.round(v*.78+[104,126,91][i]*.22));
     territoryPaths.push({owner,path,color:`rgb(${c[0]},${c[1]},${c[2]})`});
   }
+  // Vektorové plochy vyrenderujeme do cache jednou při přepočtu hranic.
+  // V každém snímku se tak nekreslí stovky složitých Path2D objektů znovu.
+  territoryCtx.clearRect(0,0,W,H);
+  for(const region of territoryPaths){territoryCtx.fillStyle=region.color;territoryCtx.fill(region.path,'evenodd')}
+  clearLiveFill();
   // Náročné obrysové tahy se připraví pouze při změně hranic, ne 60× za sekundu.
   borderCtx.clearRect(0,0,W,H);borderCtx.save();borderCtx.lineCap='round';borderCtx.lineJoin='round';
   borderCtx.strokeStyle='rgba(7,18,31,.88)';borderCtx.lineWidth=1.05;borderCtx.stroke(borderPath);
@@ -650,18 +708,17 @@ function launch(o,tg,frac){
   if(!a){
     if(tg>=0)rememberWar(o,tg);
     const fr=[];
-    for(let i=0;i<W*H;i++)if(own[i]===tg&&hasN(i,o))fr.push(i)
+    for(const i of ownerList(tg))if(hasN(i,o))fr.push(i)
     if(!fr.length)return 'nofront';
-    a={o,tg,troops:0,fr,acc:0};attacks.push(a);if(tg===ME&&o!==ME){note('⚔ '+F[o].n+' na vás útočí');sfx(220,.25,'sawtooth',.06,160)}
+    a={o,tg,troops:0,fr,acc:0};attacks.push(a);if(o>=2){if(tg>=2)aiMetrics.botVsBot++;else if(tg>=0)aiMetrics.botVsHuman++;else aiMetrics.neutral++}if(tg===ME&&o!==ME){note('⚔ '+F[o].n+' na vás útočí');sfx(220,.25,'sawtooth',.06,160)}
   }
   p.troops-=n;a.troops+=n;if(o===ME)sfx(330,.12,'triangle',.05,520);return 'ok';
 }
 function endAttack(a){P[a.o].troops+=a.troops;a.troops=0;a.dead=1}
 function annexIfEncircled(attacker,target){
   if(target<0||target===attacker||!P[target]||!P[target].tiles||allied(attacker,target))return false;
-  const cells=[];let touchesAttacker=false,openLand=false,seaEscape=false;
-  for(let i=0;i<W*H;i++)if(own[i]===target){
-    cells.push(i);
+  const perimeter=boundaryCells[target]||[];let touchesAttacker=false,openLand=false,seaEscape=false;
+  for(const i of perimeter){
     for(const q of N4(i)){
       const v=own[q];
       if(v===attacker)touchesAttacker=true;
@@ -670,7 +727,8 @@ function annexIfEncircled(attacker,target){
     }
   }
   // Okolní moře se počítá jako otevřená úniková cesta, nikoli jako uzavřená hranice.
-  if(!cells.length||!touchesAttacker||openLand||seaEscape)return false;
+  if(!perimeter.length||!touchesAttacker||openLand||seaEscape)return false;
+  const cells=ownerList(target).slice();
   const loot=Math.floor(P[target].gold||0),name=F[target]?.n||'nepřátelský stát';
   for(const i of cells)setOwner(i,attacker);
   P[target].troops=0;P[target].workers=0;P[target].gold=0;
@@ -682,10 +740,11 @@ function annexIfEncircled(attacker,target){
 }
 // Kontrola se spouští po každém nově dobytém políčku. Díky tomu se uzavření
 // poslední pozemní mezery projeví samo, bez dalšího kliknutí na obklíčený stát.
-function checkEncircledAround(attacker,tile){
+function checkEncircledAround(attacker,tile,previousOwner=-1){
   const candidates=new Set();
+  if(previousOwner>=0&&previousOwner!==attacker)candidates.add(previousOwner);
   for(const q of N4(tile)){const v=own[q];if(v>=0&&v!==attacker)candidates.add(v)}
-  for(const target of candidates)annexIfEncircled(attacker,target);
+  for(const target of candidates){if(lastEncircleCheck[target]===boundaryVersion[target])continue;lastEncircleCheck[target]=boundaryVersion[target];annexIfEncircled(attacker,target)}
 }
 let SEA=null,CC=null;const SC=8,CW=Math.ceil(W/SC),CH=Math.ceil(H/SC);
 function buildSea(){SEA=new Uint8Array(CW*CH);CC=new Int32Array(CW*CH).fill(-1);
@@ -712,13 +771,13 @@ function boat(o,t,frac){
   if(tg===-2){const x=t%W,y=t/W|0;let best=-1,bd=13*13;for(let dy=-12;dy<=12;dy++)for(let dx=-12;dx<=12;dx++){if(dx*dx+dy*dy>bd)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx,v=own[j];if(v>=0&&v!==o&&shore(j)){const d=dx*dx+dy*dy;if(d<bd){bd=d;best=j}}}if(best<0)return 'Klikněte blíže k nepřátelskému pobřeží';t=best;tg=own[t]}
   if(tg>0&&allied(o,tg))return 'To je váš spojenec';if(tg>=0&&tk<IMM)return 'Ochrana po startu';
   if(!shore(t)){const c=coastNear(t,tg);if(c<0)return 'Toto území nemá pobřeží';t=c}
-  const tx=t%W,ty=t/W|0,sh=[];for(let i=0;i<W*H;i++)if(own[i]===o&&shore(i))sh.push(i);
+  const tx=t%W,ty=t/W|0,sh=[];for(const i of ownerList(o))if(shore(i))sh.push(i);
   let best=-1;sh.sort((u,v)=>dh(u%W-tx,(u/W|0)-ty)-dh(v%W-tx,(v/W|0)-ty));
   for(let s=0;s<Math.min(sh.length,150)&&best<0;s++){const k=sh[s],dx=k%W-tx,dy=(k/W|0)-ty,d=dh(dx,dy);if(d>190)break;
     let ok=true;for(let j=3;j<d-2;j+=2){const q=Math.round(k%W-dx*j/d)+W*Math.round((k/W|0)-dy*j/d);if(own[q]!==-2){ok=false;break}}
     if(ok)best=k}
   if(best<0)return 'Žádná námořní cesta k cíli';
-  p.troops-=n;boats.push({o,t,n,x:best%W,y:best/W|0});if(o===ME)sfx(300,.2,'triangle',.05,450);return true}
+  p.troops-=n;boats.push({o,t,n,x:best%W,y:best/W|0});if(o>=2)aiMetrics.navalLaunches++;if(o===ME)sfx(300,.2,'triangle',.05,450);return true}
 
 function land(b){
   const p=P[b.o],t=b.t,cur=own[t];if(!p.tiles)return;
@@ -733,16 +792,16 @@ function buildS(o,k,at){const p=P[o],c=price(p,k);if(p.gold<c)return false;let i
   if(i===undefined||own[i]!==o)return false;if(!buildSpotClear(i))return 'near';
   p.gold-=c;bought(p,k);sAt[i]=k==='silo'?1:2;(k==='silo'?silos:sams).push(i);return true}
 function nuke(o,t,h){
-  const p=P[o],tg=own[t],key=h?'hbomb':'bomb',c=price(p,key);if(tg>=0&&tk<IMM)return 'Ochrana po startu';if(tg===-2)return 'Cíl musí být na souši';if(tg>0&&allied(o,tg))return 'To je spojenec, nejdřív ho zradíte';
+  const p=P[o],tg=own[t],key=h?'hbomb':'bomb',c=price(p,key);if(tg>=0&&tk<IMM)return 'Ochrana po startu';if(tg===-2)return 'Cíl musí být na souši';if(tg>=0&&allied(o,tg))return 'To je spojenec, nejdřív ho zradíte';
   if(p.gold<c)return 'Málo zlata na bombu ('+c+')';
   let b=-1,bd=1e9;for(const k of silos)if(own[k]===o&&(cdm[k]||0)<=tk){const d=dh(k%W-t%W,(k/W|0)-(t/W|0));if(d<bd){bd=d;b=k}}
   if(b<0)return silos.some(k=>own[k]===o)?'Silo se ještě nabíjí':'Nemáte raketové silo';
-  p.gold-=c;bought(p,key);cdm[b]=tk+(h?16:8)*TPS;nukes.push({o,r:h?NR*2:NR,sx:b%W,sy:b/W|0,x:b%W,y:b/W|0,tx:t%W,ty:t/W|0});
+  p.gold-=c;bought(p,key);cdm[b]=tk+(h?16:8)*TPS;if(o>=2)aiMetrics.nukesLaunched++;nukes.push({o,r:h?NR*2:NR,sx:b%W,sy:b/W|0,x:b%W,y:b/W|0,tx:t%W,ty:t/W|0});
   if(tg===ME)note('☢ '+F[o].n+' na vás vypálil atomovou raketu!');if(o===ME||tg===ME)sfx(180,.5,'sawtooth',.07,90);return true}
 function boom(n){
   const hit=new Map();
   const NR=n.r;for(let dy=-NR;dy<=NR;dy++)for(let dx=-NR;dx<=NR;dx++){const x=n.tx+dx,y=n.ty+dy;if(x<0||y<0||x>=W||y>=H||dx*dx+dy*dy>NR*NR)continue;const i=y*W+x,o=own[i];if(o<-1)continue;
-    if(o>=0){hit.set(o,(hit.get(o)||0)+1);setOwner(i,-1)}if(city[i]){city[i]=0;cl=cl.filter(k=>k!==i)}}
+    if(o>=0){hit.set(o,(hit.get(o)||0)+1);setOwner(i,-1)}if(city[i]){city[i]=0;const ci=cl.indexOf(i);if(ci>=0){cl[ci]=cl[cl.length-1];cl.pop()}}}
   for(const [v,c] of hit){const f=Math.max(0,1-1.6*c/(P[v].tiles+c));P[v].troops*=f;P[v].workers*=f;
     if(v===ME)note('☢ Zasaženi atomovou bombou, ztráta '+c+' polí');
     if(v!==n.o&&allied(n.o,v)){breakAlly(n.o,v,'💔 Atomová bomba zničila spojenectví');if(n.o<2)P[n.o].traitor=tk+30*TPS}}
@@ -766,17 +825,16 @@ function stepAttack(a){
       }
       if(bi>=0&&bi<a.fr.length&&own[a.fr[bi]]===a.tg){t=a.fr[bi];a.fr[bi]=a.fr[a.fr.length-1];a.fr.pop()}
     }
-    if(t<0){const more=[];for(let i=0;i<W*H;i++)if(own[i]===a.tg&&hasN(i,a.o))more.push(i);if(more.length){a.fr=more;return}endAttack(a);return}
+    if(t<0){const more=[];for(const i of ownerList(a.tg))if(hasN(i,a.o))more.push(i);if(more.length){a.fr=more;return}endAttack(a);return}
     const k=terr(t),tm=TM[k];let cost=1.1/A*tm,sp=TS[k];
     if(a.tg>=0){const d=P[a.tg],den=d.troops/Math.max(d.tiles,1),cv=covered(t,a.tg),r=Math.max(.6,Math.min(2,d.troops/Math.max(a.troops,1)));
       const ov=Math.min(1,d.troops/Math.max(a.troops,1));cost=(den*(a.tg>=TR0?.7:1)*r*1.2+(.3+1.2*ov)/A)*tm*(cv?1.2:1)*(d.traitor>tk?.8:1);if(cv)sp+=.25;d.troops=Math.max(0,d.troops-den*DL*(1-.15*k))}
     cost*=hgF(t,a.o);if(a.o>=TR0)cost/=.7;if(a.tg<0)cost*=.4;
     if(a.troops<cost){endAttack(a);return}
     a.acc-=sp;
-    a.troops-=cost;setOwner(t,a.o);checkEncircledAround(a.o,t);if(a.o===ME||a.tg===ME){fl.push({i:t,t:performance.now()});const nt=performance.now();if(nt-lastSnd>200){lastSnd=nt;a.o===ME?sfx(520+Math.random()*90,.05,'square',.02):sfx(130,.09,'sawtooth',.04)}}
+    const previousOwner=own[t];a.troops-=cost;setOwner(t,a.o);checkEncircledAround(a.o,t,previousOwner);if(a.o===ME||a.tg===ME){fl.push({i:t,t:performance.now()});const nt=performance.now();if(nt-lastSnd>200){lastSnd=nt;a.o===ME?sfx(520+Math.random()*90,.05,'square',.02):sfx(130,.09,'sawtooth',.04)}}
     for(const q of N4(t))if(own[q]===a.tg)a.fr.push(q);
     if(a.tg>=0&&!P[a.tg].tiles){P[a.tg].troops=0;P[a.tg].workers=0;const gg=Math.floor(P[a.tg].gold);if(gg>0){P[a.o].gold+=gg;P[a.tg].gold=0;if(a.o===ME)note('💰 Dobyli jste '+F[a.tg].n+', kořist '+gg+' zlata')}}
-    else if(a.tg>=0){a.capCount=(a.capCount||0)+1;if(P[a.tg].tiles<16||a.capCount%4===0){if(annexIfEncircled(a.o,a.tg)){a.dead=1;a.troops=0;return}}}
   }
 }
 
@@ -834,14 +892,14 @@ function buildPort(o,at){
   else for(let t=0;t<400;t++){const k=rr()*W*H|0;if(own[k]===o&&shore(k)&&buildSpotClear(k)){i=k;break}}
   if(i===undefined||i<0||own[i]!==o)return false;
   if(!buildSpotClear(i))return 'near';
-  p.gold-=c;bought(p,'port');rAt[i]=1;ports.push(i);p.ports=(p.ports||0)+1;return true}
+  p.gold-=c;bought(p,'port');rAt[i]=1;ports.push(i);p.ports=(p.ports||0)+1;if(o>=2)aiMetrics.portsBuilt++;return true}
 
 function buildShip(o){
   const p=P[o],c=price(p,'ship');if(p.gold<c)return false;
   const mine=ports.filter(k=>own[k]===o);if(!mine.length)return 'noport';
   if(wsh.filter(w=>w.o===o).length>=6)return 'max';
   const k=mine[rr()*mine.length|0],q=N4(k).find(j=>own[j]===-2);if(q===undefined)return false;
-  p.gold-=c;bought(p,'ship');wsh.push({o,x:q%W,y:q/W|0,hp:100,cd:0,tx:-1,ty:-1});return true}
+  p.gold-=c;bought(p,'ship');wsh.push({o,x:q%W,y:q/W|0,hp:100,cd:0,tx:-1,ty:-1});if(o>=2)aiMetrics.shipsBuilt++;return true}
 function seaLine(k,t){const dx=k%W-t%W,dy=(k/W|0)-(t/W|0),d=dh(dx,dy);if(d<8||d>170)return false;
   for(let j=3;j<d-2;j+=2){const q=Math.round(k%W-dx*j/d)+W*Math.round((k/W|0)-dy*j/d);if(own[q]!==-2)return false}return true}
 function tradeStep(){
@@ -874,7 +932,7 @@ function navStep(){
   boats=boats.filter(b=>!b.dead);trd=trd.filter(s=>!s.dead);wsh=wsh.filter(w=>!w.dead)}
 function aiMemory(id){
   const b=bots[id-2];if(!b)return null;
-  if(b.role===undefined){b.role=id%4;b.target=-2;b.targetUntil=0;b.lastWarPlan=0;b.mood=0.92+(id%5)*.045;b.patience=1+(id%3)*.16}
+  if(b.role===undefined){b.role=id%5;b.target=-2;b.targetUntil=0;b.lastWarPlan=0;b.mood=0.92+(id%5)*.045;b.patience=1+(id%3)*.16;b.lastBoat=0;b.lastPort=0;b.lastShip=0;b.lastPlayerAttack=0;b.lastAttackStrength=0;b.lastAttackTarget=-1;b.lastAttackAt=0}
   return b;
 }
 function botAct(id){
@@ -885,41 +943,53 @@ function botAct(id){
 
   // 1) Ekonomika a obrana: nejprve investice, které pomáhají dlouhodobému růstu.
   if(!minor&&!b.opening){
-    const cityLimit=2+Math.floor(p.tiles/300);
-    if(p.gold>=cityCost(p)&&p.cities<cityLimit&&rr()<cfg.buildCity){
+    const cityLimit=2+Math.floor(p.tiles/260);
+    const safeGold=p.gold>cityCost(p)+Math.max(90,p.troops*.0008);
+    if(safeGold&&p.cities<cityLimit&&rr()<cfg.buildCity){
       if(buildCity(id)===true){b.econAt=tk;return}
     }
-    const postLimit=2+Math.floor(p.tiles/420);
-    const postChance=underAttack?Math.min(.95,cfg.buildPost+.30):cfg.buildPost;
-    if(p.gold>=postCost(p)&&p.posts<postLimit&&rr()<postChance){
+    const postLimit=2+Math.floor(p.tiles/360);
+    const postChance=underAttack?Math.min(.98,cfg.buildPost+.38):cfg.buildPost*.72;
+    if(p.gold>=postCost(p)+(underAttack?0:100)&&p.posts<postLimit&&rr()<postChance){
       if(buildPost(id)===true){b.defendAt=tk;return}
     }
     // Pozdější technologické budovy se staví až po stabilizaci ekonomiky.
-    if(tk>95*TPS&&p.cities>=4&&p.gold>BC.silo+500&&!silos.some(k=>own[k]===id)&&rr()<(difficulty===0?.08:difficulty===1?.18:.30)){
+    if(tk>75*TPS&&p.cities>=2&&p.gold>BC.silo+650&&!silos.some(k=>own[k]===id)&&rr()<(difficulty===0?.13:difficulty===1?.24:.34)){
       if(buildS(id,'silo')===true){b.techAt=tk;return}
     }
-    // Přístavy a lodě jsou podpůrná investice, ne náhodný první výdaj.
-    if(tk>70*TPS&&p.tiles>180&&ports.filter(k=>own[k]===id).length<2&&p.gold>price(p,'port')+260&&rr()<.045){
-      if(buildPort(id)===true){b.navyAt=tk;return}
+    // Námořní ekonomika: přístav se vyplatí i menším státům, pokud mají pobřeží.
+    const ownPorts=ports.filter(k=>own[k]===id).length;
+    const hasCoast=ownerList(id).some(k=>shore(k));
+    if(tk>38*TPS&&hasCoast&&ownPorts<2&&p.tiles>65&&p.gold>price(p,'port')+100&&tk-(b.lastPort||0)>24*TPS&&rr()<.28*cfg.navy){
+      if(buildPort(id)===true){b.lastPort=tk;b.navyAt=tk;return}
     }
-    if(ports.some(k=>own[k]===id)&&wsh.filter(w=>w.o===id).length<2&&p.gold>price(p,'ship')+260&&rr()<.055){
-      if(buildShip(id)===true){b.navyAt=tk;return}
+    if(ownPorts&&wsh.filter(w=>w.o===id).length<(b.role===3?4:2)&&p.gold>price(p,'ship')+120&&tk-(b.lastShip||0)>30*TPS&&rr()<.30*cfg.navy){
+      if(buildShip(id)===true){b.lastShip=tk;b.navyAt=tk;return}
     }
     if(nukes.some(n=>!n.dead&&n.tx>=0&&own[Math.max(0,Math.min(W*H-1,(n.ty|0)*W+(n.tx|0)))]===id)&&!sams.some(k=>own[k]===id)&&p.gold>price(p,'sam')+100){
       if(buildS(id,'sam')===true){b.defendAt=tk;return}
     }
-    if(silos.some(k=>own[k]===id)&&p.gold>price(p,'bomb')+450&&tk-(b.lastNuke||0)>100*TPS&&rr()<(difficulty===0?.08:difficulty===1?.16:.24)){
+    if(silos.some(k=>own[k]===id)&&p.gold>price(p,'bomb')+300&&tk-(b.lastNuke||0)>(b.role===0?72:95)*TPS&&rr()<(difficulty===0?.16:difficulty===1?.25:.34)){
       const candidates=[];
-      for(let v=0;v<F.length;v++)if(v!==id&&P[v].tiles&&!allied(id,v)&&v<TR0)candidates.push(v);
-      candidates.sort((a,c)=>(P[a].troops/Math.max(1,P[a].tiles))-(P[c].troops/Math.max(1,P[c].tiles)));
-      const target=candidates.find(v=>P[v].tiles>Math.max(30,p.tiles*.10));
-      if(target!==undefined){const tile=cl.find(k=>own[k]===target);if(tile!==undefined&&nuke(id,tile,0)===true)b.lastNuke=tk}
+      for(let v=0;v<F.length;v++)if(v!==id&&P[v]?.tiles&&!allied(id,v)&&v<TR0){
+        const incoming=attacks.some(a=>a.tg===v&&!a.dead),outgoing=attacks.some(a=>a.o===v&&!a.dead);
+        const density=P[v].troops/Math.max(1,P[v].tiles);
+        let score=(1/(1+density*.0007))*(1+Math.min(.6,P[v].tiles/Math.max(1,p.tiles)));
+        if(incoming)score*=1.35;if(outgoing)score*=1.12;if(v<2)score*=.82;
+        candidates.push({v,score});
+      }
+      candidates.sort((a,c)=>c.score-a.score);
+      for(const c of candidates.slice(0,5)){
+        const cells=ownerList(c.v);let tile=cl.find(k=>own[k]===c.v);
+        if(tile===undefined&&cells.length)tile=cells[Math.floor(cells.length*.5)];
+        if(tile!==undefined&&nuke(id,tile,0)===true){b.lastNuke=tk;b.lastNukeTarget=c.v;return}
+      }
     }
   }
 
   // 2) Zmapování skutečné fronty: délka hranice, neutrální půda a útoky na každého souseda.
   const border=new Map();let neutralEdges=0;
-  for(let i=0;i<W*H;i++)if(own[i]===id){
+  for(const i of ownerList(id)){
     for(const q of N4(i)){
       const v=own[q];if(v===id||v===-2)continue;
       if(v===-1){neutralEdges++;continue}
@@ -928,72 +998,126 @@ function botAct(id){
   }
   const has=t=>mine.some(a=>a.tg===t);
   const activeNeutral=mine.find(a=>a.tg===-1);
-  const enemies=[];let strongest=0,hostileCount=0;
+  const enemies=[];let strongest=0,hostileCount=0,incomingPower=0;
+  for(const a of incoming)incomingPower+=a.troops;
   for(const [v,z] of border){
     if(!P[v].tiles||allied(id,v))continue;
     hostileCount++;
     const e=P[v],ratio=p.troops/Math.max(1,e.troops);
     const beingHit=attacks.some(a=>a.tg===v&&a.o!==id&&!a.dead);
     const attackingUs=attacks.some(a=>a.o===v&&a.tg===id&&!a.dead);
-    const attackingPlayer=attacks.some(a=>(a.o===0||a.o===1)&&a.tg===id&&!a.dead);
+    const fightingElsewhere=attacks.some(a=>a.o===v&&a.tg!==id&&!a.dead);
     strongest=Math.max(strongest,e.troops);
     const density=e.troops/Math.max(1,e.tiles),myDensity=p.troops/Math.max(1,p.tiles);
     const relativeLand=e.tiles/Math.max(1,p.tiles);
-    // Slabší a právě napadený stát je výhodnější cíl; velký stát s hustou armádou je riziko.
-    let score=(ratio/(1+Math.max(0,density-myDensity)*.0008));
-    score*=1+Math.min(35,z.edges)*.012;
-    if(beingHit)score*=1.32;
-    if(attackingUs)score*=1.38;
-    if(relativeLand>1.8)score*=.78;
-    if(e.tiles<p.tiles*.45)score*=1.12;
+    const enemyIncoming=attacks.filter(a=>a.tg===v&&!a.dead).reduce((n,a)=>n+a.troops,0);
+    const enemyCommitted=attacks.filter(a=>a.o===v&&!a.dead).reduce((n,a)=>n+a.troops,0);
+    // Základní hodnota cíle: vojenská převaha, délka fronty a lokální oslabení.
+    let score=ratio/(1+Math.max(0,density-myDensity)*.00065);
+    if(b.role===0)score*=1.18; // agresor
+    if(b.role===1)score*=.88; // obránce
+    if(b.role===2&&fightingElsewhere)score*=1.22; // oportunista
+    if(b.role===4&&attackingUs)score*=1.35; // diplomat se brání
+    score*=1+Math.min(45,z.edges)*.016;
+    if(beingHit)score*=1.38;
+    if(attackingUs)score*=1.95;             // nejdřív řeš protivníka, který právě útočí
+    if(fightingElsewhere)score*=1.20;       // využij jeho rozdělenou armádu
+    if(enemyIncoming>0)score*=1+Math.min(.55,enemyIncoming/Math.max(1,e.troops)*.35);
+    if(enemyCommitted>0)score*=1+Math.min(.22,enemyCommitted/Math.max(1,e.troops)*.12);
+    if(relativeLand>2.2)score*=.82;
+    if(e.tiles<p.tiles*.45)score*=1.10;
     if(relation(id,v).betrayals)score*=.72;
     if(v<2){
-      // Oba lidské státy jsou pro AI vyhodnocovány stejně na všech klientech.
-      score*=attackingPlayer?1.55:(ratio>2.25?cfg.playerAggro:.22);
+      // Hráč je plnohodnotný strategický cíl. Rozhoduje skutečná převaha, ne náhodná preference.
+      const threshold=difficulty===0?2.65:difficulty===1?1.55:1.28;
+      const hasAdvantage=ratio>=threshold;
+      if(attackingUs)score*=2.35;
+      else if(hasAdvantage)score*=difficulty===0?1.25:difficulty===1?2.15:2.65;
+      else score*=.10;
+      if(e.tiles>p.tiles*1.8&&!hasAdvantage&&!attackingUs)score*=.55;
     }
-    // Kmeny jsou hlavní raný cíl: jde o malé, slabší a volně dostupné pozice.
-    // AI proto upřednostní sousední kmen před válkou s jiným velkým státem.
-    if(v>=TR0){score*=3.2;if(beingHit)score*=1.18;}
+    // Malá neutrální a kmenová území zůstávají dostupnou expanzí, ale nesmějí
+    // odvádět silný stát od výhodné války proti skutečnému soupeři.
+    if(v>=TR0){score*=1.28;if(beingHit)score*=1.12;}
     const outgoing=mine.find(a=>a.tg===v);
-    if(outgoing)score*=outgoing.troops>p.troops*.12?.35:.68;
-    enemies.push({id:v,edges:z.edges,ratio,score,beingHit,attackingUs});
+    if(outgoing)score*=outgoing.troops>p.troops*.12?.30:.62;
+    enemies.push({id:v,edges:z.edges,ratio,score,beingHit,attackingUs,fightingElsewhere,enemyIncoming,enemyCommitted});
   }
   enemies.sort((a,c)=>c.score-a.score);
+  const tribeTargets=enemies.filter(e=>e.id>=TR0);
 
-  // Diplomacie: nabídka spojenectví je vzácná, jen sousedovi a mimo probíhající válku.
-  if(!minor&&tk>45*TPS&&rr()<cfg.allyChance){
-    const candidates=[0,1].filter(h=>h!==id&&P[h].tiles&&border.has(h)&&!allied(id,h)&&
-      !reqs.some(r=>r.id===id&&r.to===h)&&
-      !attacks.some(a=>(a.o===id&&a.tg===h)||(a.o===h&&a.tg===id))&&
-      tk-(askAt['ai'+id+'-'+h]??-999999)>360*TPS&&
-      relation(id,h).betrayals===0&&relation(id,h).trust>-45&&
-      (!relation(id,h).lastWar||tk-relation(id,h).lastWar>180*TPS));
-    if(candidates.length){
-      candidates.sort((a,c)=>P[a].troops-P[c].troops);const h=candidates[0];
-      askAt['ai'+id+'-'+h]=tk;relation(id,h).lastOffer=tk;reqs.push({id,to:h,exp:tk+20*TPS});
-      if(h===ME){note('✉ '+F[id].n+' nabízí spojenectví');sfx(600,.12,'sine',.05,800)}
+  // 2a) Námořní výsadek: pokud nemá vhodnou pozemní frontu, hledá dosažitelné pobřeží.
+  // Používá existující transportní lodě hry; nepotřebuje vlastní přístav, pouze volnou mořskou trasu.
+  if(!minor&&tk>38*TPS&&boats.filter(x=>x.o===id).length<(b.role===3?3:2)&&tk-(b.lastBoat||0)>(b.role===3?22:34)*TPS&&p.troops>750){
+    const navalTargets=[];
+    for(let v=0;v<F.length;v++){
+      if(v===id||!P[v]?.tiles||allied(id,v)||border.has(v)||P[v].troops>p.troops*.82)continue;
+      if(v<2&&P[v].troops>p.troops*.48)continue;
+      const cells=ownerList(v);let target=-1,best=1e9;
+      for(let q=0;q<cells.length;q+=Math.max(1,(cells.length/90)|0)){
+        const t=cells[q];if(!shore(t))continue;
+        const pcx=p.tiles?p.sx/p.tiles:(p.cx||t%W),pcy=p.tiles?p.sy/p.tiles:(p.cy||t/W|0);
+        const d=dh(t%W-pcx,(t/W|0)-pcy);
+        if(d<best&&d<190){best=d;target=t}
+      }
+      if(target>=0)navalTargets.push({v,target,best,ratio:p.troops/Math.max(1,P[v].troops)});
+    }
+    navalTargets.sort((a,c)=>(c.ratio/(1+c.best*.003))-(a.ratio/(1+a.best*.003)));
+    for(const n of navalTargets.slice(0,4)){
+      const f=Math.min(b.role===3?.24:(difficulty===2?.20:.16),Math.max(.085,p.troops*.14/Math.max(1,p.troops)));
+      if(boat(id,n.target,f)===true){b.lastBoat=tk;b.target=n.v;b.targetUntil=tk+65*TPS;return}
     }
   }
 
-  // 3) Paměť cíle: stát se nerozhoduje každé kolo znovu náhodně.
-  const tribeTargets=enemies.filter(e=>e.id>=TR0);
-  let chosen=tribeTargets[0]||enemies[0]||null;
+  // Diplomacie: nabídka spojenectví je vzácná, jen sousedovi a mimo probíhající válku.
+  if(!minor&&tk>45*TPS&&b.role===4&&tk-(b.lastDiplomacy||0)>150*TPS&&rr()<cfg.allyChance*2.4){
+    const candidates=[...border.keys()].filter(h=>h!==id&&P[h].tiles&&!allied(id,h)&&
+      !attacks.some(a=>(a.o===id&&a.tg===h)||(a.o===h&&a.tg===id))&&
+      tk-(askAt['ai'+id+'-'+h]??-999999)>420*TPS&&
+      relation(id,h).betrayals===0&&relation(id,h).trust>-35&&
+      P[h].troops>p.troops*.35&&P[h].troops<p.troops*2.2&&
+      (!relation(id,h).lastWar||tk-relation(id,h).lastWar>240*TPS));
+    if(candidates.length){
+      candidates.sort((a,c)=>Math.abs(P[a].troops-p.troops)-Math.abs(P[c].troops-p.troops));const h=candidates[0];
+      askAt['ai'+id+'-'+h]=tk;b.lastDiplomacy=tk;relation(id,h).lastOffer=tk;
+      // AI-AI aliance se vyhodnotí lokálně; nabídka lidskému hráči zůstává na rozhodnutí hráče.
+      if(h>=2){const trust=relation(id,h).trust;const accept=P[h].troops<p.troops*1.65&&trust>-55&&rr()<.38;
+        if(accept){al.set(akey(id,h),tk+ALT);aiMetrics.alliancesFormed++;relation(id,h).trust=Math.min(100,trust+8);refresh(id);refresh(h)}
+      }else{reqs.push({id,to:h,exp:tk+20*TPS});if(h===ME){note('✉ '+F[id].n+' nabízí spojenectví');sfx(600,.12,'sine',.05,800)}}
+    }
+  }
+
+  // 3) Výběr cíle a strategická paměť. Přímá hrozba a výhodná převaha
+  // mají přednost před drobnou expanzí do kmenových území.
+  let chosen=enemies[0]||null;
+  const humanThreshold=difficulty===0?2.65:difficulty===1?1.55:1.28;
+  const humanOpportunity=enemies.filter(e=>e.id<2&&(e.attackingUs||e.ratio>=humanThreshold)).sort((a,c)=>c.score-a.score)[0]||null;
+  const decisivePlayerAdvantage=difficulty===0?4.0:difficulty===1?2.5:2.0;
+  if(humanOpportunity&&(!chosen||humanOpportunity.attackingUs||humanOpportunity.ratio>=decisivePlayerAdvantage||humanOpportunity.score>=chosen.score*.78))chosen=humanOpportunity;
+  // Reálný sousední stát má přednost před slabými kmeny, pokud je vojensky napadnutelný.
+  const rivalOpportunity=enemies.filter(e=>e.id>=2&&e.id<TR0&&(e.attackingUs||e.ratio>=1.35||e.beingHit||e.fightingElsewhere)).sort((a,c)=>c.score-a.score)[0]||null;
+  if(rivalOpportunity&&(!chosen||rivalOpportunity.attackingUs||rivalOpportunity.ratio>=1.65||rivalOpportunity.score>=chosen.score*.55))chosen=rivalOpportunity;
   const remembered=enemies.find(e=>e.id===b.target);
-  // Zapamatovaný velký stát nesmí blokovat útok na dostupný kmen.
-  if(remembered&&tk<b.targetUntil&&(!tribeTargets.length||remembered.id>=TR0)&&(!chosen||remembered.score>chosen.score*.72))chosen=remembered;
-  if(chosen&&chosen.id!==b.target){b.target=chosen.id;b.targetUntil=tk+(22+b.role*5)*TPS;b.lastWarPlan=tk}
+  const urgent=chosen&&(chosen.attackingUs||(chosen.id<2&&chosen.ratio>=humanThreshold));
+  if(!urgent&&remembered&&tk<b.targetUntil&&remembered.score>chosen?.score*.82)chosen=remembered;
+  if(chosen&&chosen.id!==b.target){b.target=chosen.id;b.targetUntil=tk+(chosen.attackingUs?12:22+b.role*5)*TPS;b.lastWarPlan=tk}
   if(!chosen){b.target=-2;b.targetUntil=0}
 
-  // 4) Rezerva armády podle počtu front a skutečného ohrožení.
+  // 4) Rezerva armády: reaguje na skutečné útoky a počet front, ne pouze
+  // na největší armádu někde za hranicí. Při jasné převaze zůstane síla na útok.
   const threatRatio=strongest/Math.max(1,p.troops);
-  let reserve=cfg.reserve+Math.min(.22,threatRatio*cfg.threatReserve)+Math.max(0,hostileCount-1)*.035;
-  if(underAttack)reserve+=difficulty===2?.18:.22;
-  if(incoming.length>1)reserve+=.08;
-  if(p.troops>cap*.92)reserve-=.09;
+  let reserve=cfg.reserve+Math.min(.14,threatRatio*.035)+Math.max(0,hostileCount-1)*.025;
+  if(underAttack)reserve+=.10+Math.min(.12,incomingPower/Math.max(1,p.troops)*.10);
+  if(incoming.length>1)reserve+=.055;
+  if(p.troops>cap*.92)reserve-=.075;
+  if(chosen&&(chosen.attackingUs||chosen.ratio>=humanThreshold)&&!underAttack)reserve-=.075;
+  if(chosen&&chosen.id>=2&&chosen.ratio>=1.45&&!underAttack)reserve-=Math.min(.13,(chosen.ratio-1.35)*.10);
   if(b.role===0)reserve-=.045;       // expanzivní stát
-  if(b.role===1)reserve+=.07;        // opatrný stát
-  if(b.role===2)reserve-=.015;       // oportunista
-  reserve=Math.max(minor?.68:.34,Math.min(minor?.90:.82,reserve));
+  if(b.role===1)reserve+=.055;       // opatrný stát
+  if(b.role===2)reserve-=.045;       // oportunista
+  if(b.role===3)reserve-=.015;       // námořník
+  if(b.role===4)reserve+=.015;       // diplomat
+  reserve=Math.max(minor?.64:.28,Math.min(minor?.88:.78,reserve));
   const available=Math.max(0,p.troops*(1-reserve));
   if(mine.length>=cfg.maxAttacks)return;
 
@@ -1021,33 +1145,62 @@ function botAct(id){
   }
 
   // 6) Expanze: jeden promyšlený útok do neutrálního prostoru, ne několik náhodných vln.
-  if(!tribeTargets.length&&neutralEdges>0&&!activeNeutral&&available>p.troops*.10&&rr()<cfg.neutralChance){
+  if(!chosen?.attackingUs&&!chosen?.beingHit&&(!chosen||chosen.ratio<1.12)&&!tribeTargets.length&&neutralEdges>0&&!activeNeutral&&available>p.troops*.10&&rr()<cfg.neutralChance){
     const roleFactor=b.role===0?1.18:b.role===1?.78:1;
     const fraction=Math.min(.30,Math.max(.10,Math.min(cfg.neutralSend*roleFactor,available/Math.max(1,p.troops))));
     if(launch(id,-1,fraction)==='ok'){b.lastAction=tk;return}
   }
 
-  // 7) Válka: útočí jen tehdy, když má rezervu, převahu a konkrétní důvod.
-  if(!chosen||has(chosen.id)||tk<20*TPS||available<p.troops*.12)return;
-  const threshold=cfg.enemyRatio*(chosen.attackingUs?.88:1)*(chosen.beingHit?.94:1);
-  const required= P[chosen.id].troops*cfg.enemyNeed + Math.max(45,p.troops*.035);
+  // 7) Válka: plánovaný útok, přiměřený cíl a dostatečná síla na jeho dokončení.
+  if(!chosen||has(chosen.id)||tk<20*TPS||available<p.troops*.10)return;
+  const playerTarget=chosen.id<2;
+  const baseThreshold=playerTarget?(difficulty===0?2.65:difficulty===1?1.55:1.28):(b.role===0?1.16:b.role===2?1.22:1.28);
+  const threshold=baseThreshold*(chosen.attackingUs?.72:1)*(chosen.beingHit?.82:1)*(chosen.fightingElsewhere?.88:1);
+  const defenderTroops=Math.max(1,P[chosen.id].troops);
+  const localSupport=chosen.edges>12?1.00:chosen.edges>5?1.06:1.12;
+  const required=playerTarget?defenderTroops*(difficulty===0?1.08:difficulty===1?1.02:.98)*localSupport+Math.max(35,p.troops*.022)
+    :Math.min(defenderTroops*(chosen.attackingUs?.34:.20)*localSupport,Math.max(80,p.troops*(b.role===0?.15:.12))); // menší výprava otevře frontu a umožní další vlny
   const enough=chosen.ratio>=threshold&&available>=required;
-  if(!enough||rr()>cfg.enemyChance)return;
-  // Posílá jen část potřebnou k vítězství a ponechá sílu na další fronty.
-  let commitment=required*(b.role===0?1.22:b.role===1?1.05:1.12);
-  commitment=Math.min(commitment,available,p.troops*(difficulty===2?.42:.34));
+  if(!enough)return;
+  // Šance se používá jen jako drobná variace osobnosti, ne jako hlavní brzda útoku.
+  const attackRoll=playerTarget?Math.min(.98,.68+cfg.playerAggro*.30):Math.min(.99,cfg.enemyChance+.24+(b.role===0?.12:0));
+  if(rr()>attackRoll)return;
+  let commitment=required*(b.role===0?1.18:b.role===1?1.04:1.10);
+  const maxCommit=playerTarget?(difficulty===0?.34:difficulty===1?.48:.56):(difficulty===2?.34:difficulty===1?.30:.26);
+  commitment=Math.min(commitment,available,p.troops*maxCommit);
+  if(commitment<required)return;
   const fraction=commitment/Math.max(1,p.troops);
-  if(chosen.id<2){
-    // Globální brzda: na žádného z lidských hráčů nesmí současně zahájit útok více botů.
-    if(attacks.some(a=>a.tg<2&&a.o>=2))return;
-    if(!chosen.attackingUs&&rr()>cfg.playerAggro)return;
+  if(playerTarget){
+    // Koordinace útoků na hráče je omezená počtem států, ne nekonečným spamem.
+    const committed=attacks.filter(a=>a.tg===chosen.id&&a.o>=2&&!a.dead).length;
+    if(committed>=cfg.playerCap)return;
+    const cooldown=chosen.attackingUs?(difficulty===0?48:difficulty===1?24:14):(difficulty===0?78:difficulty===1?32:20);
+    if(tk-(b.lastPlayerAttack||0)<cooldown*TPS)return;
   }
   if(launch(id,chosen.id,fraction)==='ok'){
-    b.lastAction=tk;b.targetUntil=tk+(35+b.patience*15)*TPS;
-    // Po zahájení války si AI dopřeje čas na vyhodnocení výsledku.
-    b.next+=(difficulty===0?14:difficulty===1?10:7)*TPS;
+    b.lastAction=tk;b.targetUntil=tk+(chosen.attackingUs?14:35+b.patience*15)*TPS;
+    if(playerTarget)b.lastPlayerAttack=tk;
+    b.lastAttackStrength=commitment;b.lastAttackTarget=chosen.id;b.lastAttackAt=tk;
+    // Po útoku si AI nechá krátký prostor na vyhodnocení výsledku; obránce reaguje rychleji.
+    b.next+=(chosen.attackingUs?3:difficulty===0?10:difficulty===1?6:4)*TPS;
   }
 }
+
+// Diagnostika AI pro 80botové testy; pouze čte stav hry a nijak nezasahuje do multiplayeru.
+window.getAIReport=()=>{
+  const alive=bots.filter(b=>P[b.id]?.tiles>0),botAttacks=attacks.filter(a=>!a.dead&&a.o>=2&&a.tg>=2),humanAttacks=attacks.filter(a=>!a.dead&&a.o>=2&&a.tg>=0&&a.tg<2);
+  return {tick:tk,seconds:Math.round(tk/TPS),bots:alive.length,activeBotVsBotAttacks:botAttacks.length,activeBotVsHumanAttacks:humanAttacks.length,...aiMetrics,navalTransports:boats.filter(b=>!b.dead).length,warships:wsh.filter(w=>w.hp>0).length,ports:ports.length,missilesInFlight:nukes.length,alliances:al.size,averageGold:alive.length?Math.round(alive.reduce((n,b)=>n+P[b.id].gold,0)/alive.length):0,averageTroops:alive.length?Math.round(alive.reduce((n,b)=>n+P[b.id].troops,0)/alive.length):0,personalities:['agresor','obránce','oportunista','námořník','diplomat'].map((name,role)=>({name,count:alive.filter(b=>aiMemory(b.id).role===role).length}))};
+};
+window.startAIAutoTest=(seconds=600)=>{
+  if(net!==0)throw new Error('Automatický AI test je povolen pouze v lokální hře, ne v multiplayeru.');
+  if(spawn||over)throw new Error('Nejdřív spusťte lokální zápas.');
+  if(bots.length<80)throw new Error('Test vyžaduje alespoň 80 botů; aktuálně: '+bots.length);
+  if(aiAutoTest)throw new Error('AI test už běží.');
+  const duration=Math.max(60,Math.min(1800,Math.floor(seconds)||600));
+  aiMetrics={botVsBot:0,botVsHuman:0,neutral:0,navalLaunches:0,portsBuilt:0,shipsBuilt:0,nukesLaunched:0,alliancesFormed:0};
+  aiAutoTest={remaining:duration*TPS,total:duration,previousSpeed:spd,samples:[]};spd=4;
+  return 'AI test spuštěn na '+duration+' simulovaných sekund při 4× rychlosti.';
+};
 function acceptReq(i){const r=reqs.splice(i,1)[0];if(!r||!P[r.id].tiles)return;const h=r.to;al.set(akey(h,r.id),tk+ALT);relation(h,r.id).trust=Math.min(100,relation(h,r.id).trust+12);refresh(r.id);attacks.forEach(a=>{if((a.o===r.id&&a.tg===h)||(a.o===h&&a.tg===r.id))endAttack(a)});if(h===ME){note('🤝 Spojenectví s '+F[r.id].n);sfx(520,.2,'sine',.06,780)}}
 
 function betray(o){rememberBetrayal(ACT,o);breakAlly(ACT,o,ACT===ME?'💔 Zradili jste '+F[o].n+', jste zrádce':'');P[ACT].traitor=tk+30*TPS;if(ACT===ME)sfx(150,.3,'sawtooth',.06,90)}
@@ -1088,13 +1241,25 @@ function tick(){
     if(tk>=t){al.delete(k);refresh(o);note('⏳ Spojenectví s '+F[o].n+' vypršelo')}
     else if(t-tk===TPS*30)note('⏳ Spojenectví s '+F[o].n+' brzy vyprší, obnovíte ho přes kruhové menu')}
   for(const k in prop)if(tk>=prop[k]){resolveProp(+k,propBy[k]);delete prop[k];delete propBy[k]}
-  for(const b of bots)if(--b.next<=0){const cfg=aiCfg();b.next=(b.id>=TR0?(difficulty===0?70+rr()*35:difficulty===1?58+rr()*30:48+rr()*26):(cfg.thinkMin+rr()*cfg.thinkVar))*TPS/10|0;botAct(b.id)}
+  // Deterministický round-robin: každý bot dostane pravidelný čas na rozhodnutí.
+  // Původní průchod od začátku pole mohl opakovaně obsluhovat první dva boty a hladovět zbytek.
+  const botCount=bots.length,botBudget=Math.min(2,botCount),cfgAI=aiCfg();
+  if(botCount){
+    const first=((tk*botBudget)%botCount);
+    for(let n=0;n<botBudget;n++){
+      const b=bots[(first+n)%botCount];b.next-=Math.ceil(botCount/botBudget);if(b.next<=0){
+        const base=b.id>=TR0?(difficulty===0?70+rr()*35:difficulty===1?58+rr()*30:48+rr()*26):(cfgAI.thinkMin+rr()*cfgAI.thinkVar);
+        b.next=Math.max(1,(base*TPS/10)|0);botAct(b.id);
+      }
+    }
+  }
+  if(aiAutoTest){aiAutoTest.remaining--;if(aiAutoTest.remaining%(TPS*15)===0)aiAutoTest.samples.push(window.getAIReport());if(aiAutoTest.remaining<=0){spd=aiAutoTest.previousSpeed;window.lastAISimulation={durationSeconds:aiAutoTest.total,samples:aiAutoTest.samples,final:window.getAIReport()};aiAutoTest=null;console.info('AI SIMULATION COMPLETE',window.lastAISimulation)}}
   const alive=bots.filter(b=>P[b.id].tiles).length;
   if(P[0].tiles>=landN*.8||P[1].tiles>=landN*.8||!alive)end(P[ME].tiles>=landN*.8||(!alive&&P[ME].tiles>0));
   else if(!P[0].tiles&&!P[1].tiles)end(false);
   if(tk%(TPS/5|0)===0)hud();syncStep();
 }
-function end(w){over=true;$('eh').textContent=w?"Vítězství":"Porážka";$('ep').textContent=w?"Ovládli jste mapu.":"Přišli jste o všechno území.";$('end').style.display='grid';$('nb').style.display=net===2?'none':''}
+function end(w){if(aiAutoTest){spd=aiAutoTest.previousSpeed;window.lastAISimulation={durationSeconds:aiAutoTest.total,aborted:'Zápas skončil před koncem testu',samples:aiAutoTest.samples,final:window.getAIReport()};aiAutoTest=null}over=true;$('eh').textContent=w?"Vítězství":"Porážka";$('ep').textContent=w?"Ovládli jste mapu.":"Přišli jste o všechno území.";$('end').style.display='grid';$('nb').style.display=net===2?'none':''}
 
 function hud(){
   const p=P[ME],att=attacks.filter(a=>a.o===ME).reduce((s,a)=>s+a.troops,0);
@@ -1118,14 +1283,12 @@ function hud(){
 }
 function toast(m){if(ex)return;const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity=0,1700)}
 
-let labelAnchors=[],labelAnchorTick=-1;
+let labelAnchors=[],labelAnchorTick=-1,labelOrder=[],labelOrderTick=-1,labelTroopMin=0,labelTroopMax=1;
 function updateLabelAnchors(){
-  const seen=new Uint8Array(W*H),qx=new Int32Array(W*H),bestSize=new Int32Array(P.length),sumX=new Float64Array(P.length),sumY=new Float64Array(P.length);
-  for(let i=0;i<W*H;i++){const o=own[i];if(o<0||seen[i])continue;let h=0,t=0,sx=0,sy=0;qx[t++]=i;seen[i]=1;
-    while(h<t){const j=qx[h++],x=j%W,y=j/W|0;sx+=x;sy+=y;for(const k of N4(j))if(!seen[k]&&own[k]===o){seen[k]=1;qx[t++]=k}}
-    if(t>bestSize[o]){bestSize[o]=t;sumX[o]=sx/t;sumY[o]=sy/t}
-  }
-  labelAnchors=Array.from(bestSize,(n,i)=>n?{x:sumX[i],y:sumY[i],size:n}:null);labelAnchorTick=tk;
+  labelAnchors=P.map((p,i)=>p.tiles?{x:p.sx/p.tiles,y:p.sy/p.tiles,size:p.tiles}:null);labelAnchorTick=tk;
+  labelOrder=P.map((p,i)=>i).sort((a,b)=>P[b].tiles-P[a].tiles);labelOrderTick=tk;
+  let mn=Infinity,mxv=0;for(const p of P)if(p.tiles){const v=Math.max(0,p.troops);mn=Math.min(mn,v);mxv=Math.max(mxv,v)}
+  labelTroopMin=Math.log1p(Number.isFinite(mn)?mn:0);labelTroopMax=Math.log1p(Math.max(1,mxv));
 }
 function drawEuropeDetails(){
   if(!EU)return;const gx=lon=>(lon-EU_LON_MIN)/(EU_LON_MAX-EU_LON_MIN)*W,gy=lat=>(EU_LAT_MAX-lat)/(EU_LAT_MAX-EU_LAT_MIN)*H;
@@ -1172,12 +1335,11 @@ function draw(){
   g.addColorStop(0,'#10213a');g.addColorStop(1,'#070d19');ctx.fillStyle=g;ctx.fillRect(0,0,innerWidth,innerHeight);
   ctx.translate(cam.x,cam.y);ctx.scale(cam.z,cam.z);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(smoothOff,0,0);
-  // Hlavní vizuální vrstva: hladké vektorové plochy států překryjí rastrovou
-  // simulační mřížku. Původní buňky zůstávají jen pro výpočty a výběr území.
-  for(const region of territoryPaths){ctx.fillStyle=region.color;ctx.fill(region.path,'evenodd')}
-  // Nová políčka všech hráčů kreslíme okamžitě v každém snímku. Vektorové obrysy
-  // se dál přepočítávají dávkově, ale jejich stará plocha už nezakrývá postup AI.
-  for(const i of liveChanges){const x=i%W,y=i/W|0,o=own[i];if(o>=0){const f=F[o]?.c||[112,139,105],c=f.map((v,k)=>Math.round(v*.78+[104,126,91][k]*.22));ctx.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.fillRect(x,y,1,1)}else if(o===-1){ctx.drawImage(smoothOff,x,y,1,1,x,y,1,1)}}
+  // Hlavní barevná vrstva je předem rasterizovaná cache vektorových území.
+  // Změněná políčka se nejprve zapíší do cache jen jednou, pak se kreslí
+  // jediným drawImage. Nevzniká druhá plnoformátová vrstva ani rostoucí seznam.
+  flushLiveFill();
+  ctx.drawImage(territoryOff,0,0);
   updateLiveBorders();ctx.drawImage(coverOff,0,0);ctx.drawImage(borderOff,0,0);drawEuropeDetails();
   // Frontová linie se vykresluje pouze z pohledu místního hráče (v co-opu každý vidí svou).
   for(const a of attacks){
@@ -1200,8 +1362,9 @@ function draw(){
   for(const f of fl){const u=Math.max(0,(now-f.t)/760),x=f.i%W+.5,y=(f.i/W|0)+.5;
     ctx.beginPath();ctx.arc(x,y,.55+u*3.2,0,Math.PI*2);ctx.strokeStyle=`rgba(255,245,210,${.58*(1-u)})`;ctx.lineWidth=.48;ctx.stroke();
     ctx.beginPath();ctx.arc(x,y,.35+u*1.35,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${.18*(1-u)})`;ctx.fill()}
+  const overviewMode=cam.z<z0*1.48;
   function buildingIcon(x,y,type,owner,scale=1,tint=null){
-    const c=F[owner]?.c||[160,180,205],iconPx=Math.max(10,Math.min(64,12*(cam.z/Math.max(z0,.001)))),r=(iconPx/cam.z)*scale;
+    const c=F[owner]?.c||[160,180,205],zoom=cam.z/Math.max(z0,.001),iconPx=Math.max(5,Math.min(11,5+zoom*1.7)),r=(iconPx/cam.z)*scale;
     ctx.save();ctx.translate(x,y);ctx.scale(r/5,r/5);
     ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=1.5;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);
     const grad=ctx.createRadialGradient(-1.6,-2,0,0,0,6);grad.addColorStop(0,'#263b53');grad.addColorStop(1,'#081321');ctx.fillStyle=grad;ctx.fill();
@@ -1237,14 +1400,15 @@ function draw(){
     ctx.strokeStyle=`rgb(${c[0]},${c[1]},${c[2]})`;ctx.lineWidth=.7;ctx.stroke();ctx.fillStyle='#e7f1ff';ctx.fillRect(-.7,-2.5,1.4,1.8);ctx.strokeStyle='#e7f1ff';ctx.beginPath();ctx.moveTo(0,-2.5);ctx.lineTo(0,-3.2);ctx.stroke();
     ctx.restore();
   }
-  for(const i of cl)buildingIcon(i%W+.5,(i/W|0)+.5,'city',own[i]);
-  for(const i of posts)buildingIcon(i%W+.5,(i/W|0)+.5,'post',own[i],.88);
-  for(const i of silos)buildingIcon(i%W+.5,(i/W|0)+.5,'silo',own[i],.92);
-  for(const i of sams){buildingIcon(i%W+.5,(i/W|0)+.5,'sam',own[i],.9);if(own[i]===ME){ctx.beginPath();ctx.arc(i%W+.5,(i/W|0)+.5,SR,0,7);ctx.strokeStyle='rgba(255,255,255,.24)';ctx.lineWidth=1.1/cam.z;ctx.stroke()}}
+  const showBuilding=i=>!overviewMode||own[i]===ME;
+  for(const i of cl)if(showBuilding(i))buildingIcon(i%W+.5,(i/W|0)+.5,'city',own[i]);
+  for(const i of posts)if(showBuilding(i))buildingIcon(i%W+.5,(i/W|0)+.5,'post',own[i],.88);
+  for(const i of silos)if(showBuilding(i))buildingIcon(i%W+.5,(i/W|0)+.5,'silo',own[i],.92);
+  for(const i of sams)if(showBuilding(i)){buildingIcon(i%W+.5,(i/W|0)+.5,'sam',own[i],.9);if(own[i]===ME){ctx.beginPath();ctx.arc(i%W+.5,(i/W|0)+.5,SR,0,7);ctx.strokeStyle='rgba(255,255,255,.24)';ctx.lineWidth=1.1/cam.z;ctx.stroke()}}
   for(const n of nukes){ctx.strokeStyle='rgba(255,120,60,.6)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(n.sx+.5,n.sy+.5);ctx.lineTo(n.x+.5,n.y+.5);ctx.stroke();ctx.beginPath();ctx.arc(n.x+.5,n.y+.5,2.4,0,7);ctx.fillStyle='#ff5a36';ctx.fill()}
   fx=fx.filter(f=>now-f.t<700);for(const f of fx){const u=(now-f.t)/700;ctx.beginPath();ctx.arc(f.x+.5,f.y+.5,f.r*(.3+u),0,7);ctx.fillStyle=`rgba(255,${200-u*120|0},60,${.55*(1-u)})`;ctx.fill()}
   for(const b of boats){const me=b.o===ME;if(me){ctx.setLineDash([1.5,1.5]);ctx.strokeStyle='rgba(255,255,255,.58)';ctx.lineWidth=1/cam.z;ctx.beginPath();ctx.moveTo(b.x+.5,b.y+.5);ctx.lineTo(b.t%W+.5,(b.t/W|0)+.5);ctx.stroke();ctx.setLineDash([])}shipIcon(b.x+.5,b.y+.5,b.o,me?1.05:.82)}
-  for(const i of ports)buildingIcon(i%W+.5,(i/W|0)+.5,'port',own[i]);
+  for(const i of ports)if(showBuilding(i))buildingIcon(i%W+.5,(i/W|0)+.5,'port',own[i]);
   for(const s of trd)shipIcon(s.x,s.y,s.o,.68);
   for(const w of wsh){shipIcon(w.x,w.y,w.o,1.08);if(w.hp<100){ctx.fillStyle='#ef4444';ctx.fillRect(w.x-3,w.y+3,6*w.hp/100,.9)}}
   // Průhledný náhled stavby pod kurzorem: zelená = lze postavit, červená = blokováno.
@@ -1263,9 +1427,9 @@ function draw(){
   const used=[];
   // Velikost názvu se odvíjí od relativního počtu vojáků mezi živými národy,
   // nikoli od absolutního čísla – ani milionová armáda tak nezvětší popisek přes mapu.
-  const aliveTroops=P.filter(q=>q.tiles>0).map(q=>Math.max(0,q.troops));
-  const minLog=Math.log1p(Math.min(...aliveTroops,0)),maxLog=Math.log1p(Math.max(...aliveTroops,1));
-  P.map((p,i)=>i).sort((u,v)=>P[v].tiles-P[u].tiles).forEach(i=>{
+  const minLog=labelTroopMin,maxLog=labelTroopMax;
+  if(labelOrderTick<0||tk-labelOrderTick>=Math.max(1,TPS/5|0))updateLabelAnchors();
+  labelOrder.forEach(i=>{
     const p=P[i],anchor=labelAnchors[i];if(p.tiles<40||!anchor)return;
     const px=Math.min(15,Math.sqrt(p.tiles)*.2*cam.z);if(px<9)return;
     const rel=maxLog>minLog?(Math.log1p(Math.max(0,p.troops))-minLog)/(maxLog-minLog):.5;
@@ -1330,7 +1494,7 @@ cv.addEventListener('contextmenu',e=>{e.preventDefault();if(buildMode>=0){buildM
 cv.addEventListener('pointerdown',()=>{$('rm').style.display='none'});
 cv.addEventListener('pointermove',e=>{const x=Math.floor((e.clientX-cam.x)/cam.z),y=Math.floor((e.clientY-cam.y)/cam.z),o=(x>=0&&y>=0&&x<W&&y<H&&!spawn)?own[y*W+x]:-2,v=$('ov');if(o<0){v.style.display='none';return}const p=P[o];v.style.display='block';v.innerHTML=`<b style="color:rgb(${F[o].c})">${F[o].n}</b> <small>${o===ME?'Vy':(p.bot?'Bot':'Národ')}</small><br>👥 ${fmtNum(p.troops)} · 🪙 ${fmtNum(p.gold)}<br>🗺 ${(p.tiles/landN*100).toFixed(1)} % · 🏙 ${p.cities} · ⚓ ${p.ports||0} · 🛡 ${p.posts}<br>📈 Příjem +${income(p).toFixed(1)} zlata/s${allied(ME,o)?'<br>🤝 spojenec':''}${p.traitor>tk?'<br>💔 zrádce':''}`});
 addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const f=$('fr');if(e.key==='t'||e.key==='y'){f.value=+f.value+(e.key==='y'?10:-10);f.dispatchEvent(new Event('input'))}if(e.key==='Escape')$('rm').style.display='none'});
-function startGame(){if(startAt[0]<0)return;clearTimeout(startTimer);for(const o of [0,1])if(startAt[o]>=0){const q=[startAt[o]],seen=new Set(q);let n=0;while(q.length&&n<300){const j=q.shift();if(own[j]!==-1)continue;setOwner(j,o);n++;for(const k of N4(j))if(!seen.has(k)){seen.add(k);q.push(k)}}P[o].troops=3000}spawn=true;$('pick').style.display='none';startCountdownUntil=performance.now()+5000;$('startCountdown').style.display='block';rebuild();hud();startTimer=setTimeout(()=>{if(over)return;spawn=false;startCountdownUntil=0;$('startCountdown').style.display='none';for(let i=0;i<bots.length;i++){const b=bots[i];b.next=1+(i%16)*2;if(b.id<TR0)b.opening=true}rebuild();hud()},5000);}
+function startGame(){if(startAt[0]<0)return;aiMetrics={botVsBot:0,botVsHuman:0,neutral:0,navalLaunches:0,portsBuilt:0,shipsBuilt:0,nukesLaunched:0,alliancesFormed:0};clearTimeout(startTimer);for(const o of [0,1])if(startAt[o]>=0){const q=[startAt[o]],seen=new Set(q);let n=0;while(q.length&&n<300){const j=q.shift();if(own[j]!==-1)continue;setOwner(j,o);n++;for(const k of N4(j))if(!seen.has(k)){seen.add(k);q.push(k)}}P[o].troops=3000}spawn=true;$('pick').style.display='none';startCountdownUntil=performance.now()+5000;$('startCountdown').style.display='block';rebuild();hud();startTimer=setTimeout(()=>{if(over)return;spawn=false;startCountdownUntil=0;$('startCountdown').style.display='none';for(let i=0;i<bots.length;i++){const b=bots[i];b.next=1+(i%16)*2;if(b.id<TR0)b.opening=true}rebuild();hud()},5000);}
 
 $('go').addEventListener('click',()=>{if(startAt[0]<0||net===2||(net===1&&startAt[1]<0))return;const seed=Date.now()>>>0,diff=+$('difficulty').value;if(net===1){dsend({m:'start',st:startAt,sr:seed,diff});if(roomId)api('/rooms/'+encodeURIComponent(roomId)+'/state',{method:'POST',headers:{'X-Room-Token':roomToken},body:JSON.stringify({players:2,status:'playing'})}).catch(()=>{})}begin(startAt.slice(),seed,diff)});
 
@@ -1367,11 +1531,12 @@ function refreshBuildPreview(){
   if(buildMode===4){const spot=nearestPortSpot(i,ME,12);if(spot>=0)previewSpot=spot;else{previewValid=false;return}}
   previewValid=own[previewSpot]===ME&&buildSpotClear(previewSpot);
 }
-const HB=[['<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l6-4v16M11 21V3l8 4v14M8 12h1m-1 4h1m7-7h1m-1 4h1m-1 4h1"/></svg>','Město'],['<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM8 12h8M12 8v8"/></svg>','Post'],['<svg viewBox="0 0 24 24"><path d="M12 2 16 9l-2 2v7H10v-7L8 9zM10 18l-3 4m7-4 3 4M12 5v4"/></svg>','Silo'],['<svg viewBox="0 0 24 24"><path d="M4 20h16M12 20V9m0 0a7 7 0 0 0-7-7m7 7a7 7 0 0 1 7-7M12 9l6-6"/></svg>','SAM'],['<svg viewBox="0 0 24 24"><path d="M3 18h18M5 21h14M7 17V5h10v12M7 8h10M12 5V2m0 0h6l-2 3"/></svg>','Přístav'],['<svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H7zM7 15V8h7l3 7M10 8V4h3v4M2 22c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 5 0"/></svg>','Loď'],['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg>','Bomba'],['<svg viewBox="0 0 24 24"><path d="M12 2c2 4-2 5 1 8 1-2 2-3 3-4 4 5 3 11-1 14-4 2-9-1-9-6 0-3 2-5 4-7 0 3 1 4 2 5 2-3 1-6 0-10z"/></svg>','H-bomba']];
+const HB=[['<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l6-4v16M11 21V3l8 4v14M8 12h1m-1 4h1m7-7h1m-1 4h1m-1 4h1"/></svg>','Město'],['<svg viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM8 12h8M12 8v8"/></svg>','Obrana'],['<svg viewBox="0 0 24 24"><path d="M12 2 16 9l-2 2v7H10v-7L8 9zM10 18l-3 4m7-4 3 4M12 5v4"/></svg>','Silo'],['<svg viewBox="0 0 24 24"><path d="M4 20h16M12 20V9m0 0a7 7 0 0 0-7-7m7 7a7 7 0 0 1 7-7M12 9l6-6"/></svg>','PVO'],['<svg viewBox="0 0 24 24"><path d="M3 18h18M5 21h14M7 17V5h10v12M7 8h10M12 5V2m0 0h6l-2 3"/></svg>','Přístav'],['<svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H7zM7 15V8h7l3 7M10 8V4h3v4M2 22c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 5 0"/></svg>','Loď'],['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17"/></svg>','Atom'],['<svg viewBox="0 0 24 24"><path d="M12 2c2 4-2 5 1 8 1-2 2-3 3-4 4 5 3 11-1 14-4 2-9-1-9-6 0-3 2-5 4-7 0 3 1 4 2 5 2-3 1-6 0-10z"/></svg>','H-bomba']];
 const hbCost=k=>[cityCost(P[ME]),postCost(P[ME]),price(P[ME],'silo'),price(P[ME],'sam'),price(P[ME],'port'),price(P[ME],'ship'),price(P[ME],'bomb'),price(P[ME],'hbomb')][k];
 const paintBM=()=>[...$('hb').children].forEach((b,i)=>b.classList.toggle('on',i===buildMode));
 function setBM(k){buildMode=buildMode===k?-1:k;previewAt=-1;refreshBuildPreview();paintBM();if(buildMode>=0)toast(HB[buildMode][1]+(buildMode>=6?': klikněte na cíl':': najeďte na místo pro náhled, kliknutím potvrďte')+' (Esc = zrušit)')}
-$('hb').innerHTML=HB.map(([ic],i)=>`<button aria-label="${HB[i][1]}"><i>${i+1}</i>${ic}<small></small></button>`).join('');
+const HB_COLORS=['#60a5fa','#a5b4fc','#fbbf24','#38bdf8','#22d3ee','#34d399','#fb923c','#f87171'];
+$('hb').innerHTML=HB.map(([ic],i)=>`<button aria-label="${HB[i][1]}" title="${HB[i][1]}" style="--hb-accent:${HB_COLORS[i]}"><i>${i+1}</i>${ic}<span class="hbname">${HB[i][1]}</span><small></small></button>`).join('');
 $('hb').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)setBM([...$('hb').children].indexOf(b))});
 addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;const m=/^(?:Digit|Numpad)([1-8])$/.exec(e.code);if(m)setBM(+m[1]-1);else if(e.key==='Escape'&&buildMode>=0){buildMode=-1;previewAt=-1;previewSpot=-1;paintBM()}});
 setInterval(()=>{[...$('hb').children].forEach((b,i)=>{const c=hbCost(i);b.querySelector('small').textContent=c+' 🪙';b.style.opacity=P[ME].gold<c?.45:1})},300);
